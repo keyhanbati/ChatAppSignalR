@@ -1,0 +1,9 @@
+@model ChatApp.ViewModels.LoginViewModel
+
+<h2>ورود</h2>
+<form asp-action="Login" method="post">
+    <input asp-for="Username" placeholder="نام کاربری" />
+    <input asp-for="Password" type="password" />
+    <button type="submit">ورود</button>
+</form>
+

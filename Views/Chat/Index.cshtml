@@ -1,0 +1,32 @@
+@{
+    ViewData["Title"] = "چت";
+}
+
+<h2>صفحه چت</h2>
+
+<div id="chatBox"></div>
+
+<input type="text" id="messageInput" placeholder="پیام خود را بنویسید..." />
+<button onclick="sendMessage()">ارسال</button>
+
+@section Scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/7.0.5/signalr.min.js"></script>
+    <script>
+        const connection = new signalR.HubConnectionBuilder()
+            .withUrl("/chatHub")
+            .build();
+
+        connection.on("ReceiveMessage", (user, message) => {
+            const chatBox = document.getElementById("chatBox");
+            chatBox.innerHTML += `<div><strong>${user}:</strong> ${message}</div>`;
+        });
+
+        connection.start().catch(err => console.error(err.toString()));
+
+        function sendMessage() {
+            const message = document.getElementById("messageInput").value;
+            connection.invoke("SendMessage", "@User.Identity.Name", message);
+        }
+    </script>
+}
+

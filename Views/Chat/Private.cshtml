@@ -1,0 +1,12 @@
+@model List<ChatApp.Models.ApplicationUser>
+
+<h2>انتخاب کاربر برای چت خصوصی</h2>
+<ul>
+    @foreach (var user in Model)
+    {
+        <li>
+            <a asp-controller="Chat" asp-action="PrivateChat" asp-route-id="@user.Id">@user.UserName</a>
+        </li>
+    }
+</ul>
+
